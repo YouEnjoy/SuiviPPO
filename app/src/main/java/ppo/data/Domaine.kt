@@ -15,6 +15,7 @@ fun cible(e: Exo, perfos: List<Perfo>, c: Config): Cible = suivante(
 
 data class Def(val cle: String, val titre: String, val defaut: Double)
 val REGLAGES = listOf(
+    Def("poids", "Poids de corps (kg)", 75.0),
     Def("rpeMax", "RPE maximal pour progresser", 8.0),
     Def("echecs", "Échecs avant baisse", 2.0),
     Def("baisse", "Taux de baisse", 0.05),
@@ -40,7 +41,7 @@ fun lireClasseur(flux: InputStream): Import {
     val c = lireXlsx(flux)
     val exos = importerProgramme(c).flatMap { (s, liste) ->
         liste.mapIndexed { i, p -> Exo("$s:${p.code}", s, i, p.code, p.nom, p.series, p.quantite, p.unite,
-            p.chargeDepart, p.typeCharge, p.regle.name, p.palier, p.quantiteMax) }
+            p.chargeDepart, p.typeCharge, p.regle.name, p.palier, p.quantiteMax, p.consigne) }
     }
     val h = c["Historique"].orEmpty()
     val col = h.firstOrNull { "code" in it.values }?.entries?.associate { it.value to it.key }.orEmpty()

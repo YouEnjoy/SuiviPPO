@@ -69,6 +69,7 @@ fun importerProgramme(classeur: Map<String, List<Ligne>>): Map<String, List<Pres
                     ?: erreur("Règle de surcharge"),
                 palier = nombre("Palier") ?: erreur("Palier"),
                 quantiteMax = nombre("Max rép."),
+                consigne = l.lire("Consigne"),
             )
         }
     }.toMap()

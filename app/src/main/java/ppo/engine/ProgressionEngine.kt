@@ -3,7 +3,7 @@ package ppo.engine
 import kotlin.math.floor
 import kotlin.math.roundToInt
 
-enum class Regle { CHARGE, DOUBLE, REPS, TEMPS, EMOM, MAX }
+enum class Regle { CHARGE, DOUBLE, REPS, TEMPS, EMOM, MAX, MAINTIEN }
 
 /** Tous les réglages : globaux, ou propres à un exercice via Prescription.options. */
 data class Config(
@@ -23,7 +23,7 @@ data class Config(
 data class Prescription(
     val code: String, val nom: String, val series: Int, val quantite: Double, val unite: String,
     val chargeDepart: Double?, val typeCharge: String, val regle: Regle, val palier: Double,
-    val quantiteMax: Double? = null, val options: Config? = null,
+    val quantiteMax: Double? = null, val options: Config? = null, val consigne: String = "",
 )
 
 data class Cible(val series: Int, val quantite: Double, val charge: Double?)
@@ -78,6 +78,7 @@ fun suivante(p: Prescription, historique: List<Perf>, global: Config = Config())
         }
         Regle.REPS -> if (ok) q = if (max > 0) maxOf(q, minOf(max, q + c.pasReps)) else q + c.pasReps
         Regle.TEMPS -> if (ok) q += p.palier
+        Regle.MAINTIEN -> Unit
         Regle.MAX -> if (ok || !c.maxExigeReussite) q = maxOf(q, dernier.quantite + 1)
     }
     return Cible(p.series, q, kg.takeIf { p.typeCharge != "PDC" })

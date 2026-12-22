@@ -11,9 +11,10 @@ import kotlinx.coroutines.flow.Flow
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun ecrirePerfos(l: List<Perfo>)
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun ecrireReglages(l: List<Reglage>)
     @Delete suspend fun supprimer(e: Exo)
+    @Delete suspend fun supprimerPerfos(l: List<Perfo>)
     @Transaction suspend fun importer(i: Import) {
         ecrireExos(i.exos); ecrirePerfos(i.perfos); ecrireReglages(i.reglages)
     }
 }
-@Database(entities = [Exo::class, Perfo::class, Reglage::class], version = 1, exportSchema = false)
+@Database(entities = [Exo::class, Perfo::class, Reglage::class], version = 2, exportSchema = false)
 abstract class Base : RoomDatabase() { abstract fun dao(): PpoDao }
